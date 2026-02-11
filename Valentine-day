@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise 💖</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#ffc0cb,#e6ccff,#cce6ff);
+text-align:center;
+overflow-x:hidden;
+color:#333;
+}
+
+.container{
+padding:30px;
+max-width:600px;
+margin:auto;
+}
+
+button{
+padding:10px 20px;
+margin:10px;
+border:none;
+border-radius:25px;
+background:#ff66b2;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff3385;
+}
+
+.hidden{display:none;}
+
+.big{
+font-size:42px;
+font-weight:bold;
+margin-top:20px;
+}
+
+.line{
+opacity:0;
+margin:8px 0;
+transition:1s;
+}
+
+.heart{
+position:fixed;
+color:red;
+font-size:20px;
+animation:float 4s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="q1">
+<h3>Answer 2 questions to enter my heart ❤️</h3>
+<p>1. What is my favourite thing?</p>
+<input type="radio" name="q1" value="game"> Game<br>
+<input type="radio" name="q1" value="football"> Football<br>
+<input type="radio" name="q1" value="eating"> Eating<br>
+<input type="radio" name="q1" value="you"> You ❤️<br>
+<button onclick="checkQ1()">Next</button>
+<p id="msg1"></p>
+</div>
+
+<div id="q2" class="hidden">
+<p>2. Asa kya ha jisma ham dub jate haa 😅</p>
+<input type="radio" name="q2" value="water"> Water<br>
+<input type="radio" name="q2" value="eyes"> Your eyes 👀<br>
+<input type="radio" name="q2" value="nashe"> Nashe<br>
+<input type="radio" name="q2" value="cig"> Cigarette<br>
+<button onclick="checkQ2()">Unlock</button>
+<p id="msg2"></p>
+</div>
+
+<div id="valentine" class="hidden">
+<h3 id="valText"></h3>
+<button onclick="yesClicked()">YES 💖</button>
+<button onclick="noClicked()">NO 🥺</button>
+<p id="valMsg"></p>
+</div>
+
+<div id="lines" class="hidden"></div>
+
+<div id="confessBtn" class="hidden">
+<button onclick="showConfession()">Tap here… I wanna confess something 💌</button>
+</div>
+
+<div id="confession" class="hidden"></div>
+
+<div id="ending" class="hidden">
+<div class="big">💕 HAPPY VALENTINE'S DAY 💕</div>
+<p>Do you like it? 😌</p>
+<button onclick="finalYes()">YES 💖</button>
+<button onclick="finalNo()">NO 🥺👉❤️</button>
+<p id="finalMsg"></p>
+</div>
+
+</div>
+
+<script>
+
+function checkQ1(){
+let ans=document.querySelector('input[name="q1"]:checked');
+if(ans && ans.value==="you"){
+document.getElementById("q1").classList.add("hidden");
+document.getElementById("q2").classList.remove("hidden");
+}else{
+document.getElementById("msg1").innerHTML="Think again cutie 😜";
+}
+}
+
+function checkQ2(){
+let ans=document.querySelector('input[name="q2"]:checked');
+if(ans && ans.value==="eyes"){
+document.getElementById("q2").classList.add("hidden");
+document.getElementById("valentine").classList.remove("hidden");
+typeValentine();
+}else{
+document.getElementById("msg2").innerHTML="Arey nahi 😅 try again";
+}
+}
+
+function typeValentine(){
+let text="Will you be my Valentine... not just for this year, but for my whole life? 💍💖";
+let i=0;
+function typing(){
+if(i<text.length){
+document.getElementById("valText").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,40);
+}
+}
+typing();
+}
+
+function yesClicked(){
+navigator.vibrate(200);
+burstHearts();
+document.getElementById("valentine").classList.add("hidden");
+document.getElementById("lines").classList.remove("hidden");
+showLines();
+}
+
+function noClicked(){
+document.getElementById("valMsg").innerHTML="No problem yr 🫡 You’re still special 💕";
+}
+
+let loveLines=[
+"1. You are the most beautiful soul I have ever met 💗",
+"2. Your smile fixes my worst days ✨",
+"3. The way you laugh feels magical 🎶",
+"4. Your eyes are my favourite place 💙",
+"5. Even your mood swings are cute 😌",
+"6. With you, silence feels perfect 🫶",
+"7. You make my life exciting 🌸",
+"8. I love how soft hearted you are 💕",
+"9. You are beautiful inside and outside 🌷",
+"10. Every moment with you is special 💖",
+"11. I feel lucky to have you ✨",
+"12. You understand me without words 🥺",
+"13. You are my peace and my chaos 💫",
+"14. I never want to lose you 💝",
+"15. I just want you... always 💍"
+];
+
+function showLines(){
+let container=document.getElementById("lines");
+container.innerHTML="<h3>I wanna say something to you… 💖</h3>";
+let i=0;
+function addLine(){
+if(i<loveLines.length){
+let p=document.createElement("div");
+p.className="line";
+p.innerHTML=loveLines[i];
+container.appendChild(p);
+setTimeout(()=>{p.style.opacity=1;},100);
+i++;
+setTimeout(addLine,1200);
+}else{
+document.getElementById("confessBtn").classList.remove("hidden");
+}
+}
+addLine();
+}
+
+function showConfession(){
+document.getElementById("confessBtn").classList.add("hidden");
+document.getElementById("confession").classList.remove("hidden");
+let text=`jno first time kunu mae ato bhal lagse ami explain korte parum na koto just understand 💗
+ami jni na tumr kotha ato ki tumi forcefully na nijar choice a amr loge aso but jamnei aso bohut enjoy kori tumr company ta 🫶
+kokhon kokhon bhabi je ami ato boring ek ta chela ke kn ba kau bhalo pai 😅
+just koilam kotha gula...
+but thanks for everything 💕`;
+let i=0;
+function typing(){
+if(i<text.length){
+document.getElementById("confession").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,40);
+}else{
+document.getElementById("ending").classList.remove("hidden");
+}
+}
+typing();
+}
+
+function finalYes(){
+navigator.vibrate(200);
+burstHearts();
+document.getElementById("finalMsg").innerHTML="Yr ato kosto koira banaisi 😤💖<br>Ek ta gaan gaiya dao na 🎤😌<br>Aro ek ta beautiful pic plz yrrr 🫶📸<br>Happy Valentine’s Day again ❤️✨";
+}
+
+function finalNo(){
+document.getElementById("finalMsg").innerHTML="Aww 🥺👉❤️ It’s okay… I’ll try better next time 💕";
+}
+
+function burstHearts(){
+for(let i=0;i<25;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+20)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},4000);
+}
+}
+
+</script>
+
+</body>
+</html>
